@@ -8,6 +8,18 @@ import src.PythonFramework.Day as Day
 
 star = '🌟'
 
+STANDARD_DAYS = 25
+ODD_YEARS = {
+    2025: 12,
+    2026: 12
+}
+def diy(year):
+    '''Return amount of valid days in this year'''
+    year = int(year)
+    if year in ODD_YEARS:
+        return ODD_YEARS[year]
+    return STANDARD_DAYS
+
 
 def run():
     calculate()
@@ -97,7 +109,10 @@ def calculateCompletionTotals(results):
     totalYears = (getDate()[2] - 2015)
     if getDate()[1] == 12:
         totalYears += 1
-    return years, days, (sum(days.values()), totalYears*50)
+    yearsTotals = 0
+    for year in range(2015, 2015+totalYears, 1):
+        yearsTotals += 2*diy(year)
+    return years, days, (sum(days.values()), yearsTotals)
 
 
 def formatTimeResults(results):
@@ -107,8 +122,10 @@ def formatTimeResults(results):
         for day in range(1, 26):
             if str(day) in results[year]:
                 formatted_year.append(formatTime(results[year][str(day)]))
-            else:
+            elif day <= diy(year):
                 formatted_year.append('-')
+            else:
+                formatted_year.append(' ')
         formatted[year] = formatted_year
     return formatted
 
@@ -120,8 +137,10 @@ def formatCompletionResults(results):
         for day in range(1, 26):
             if str(day) in results[year]:
                 formatted_year.append(f'{star}{star}')
-            else:
+            elif day <= diy(year):
                 formatted_year.append('-')
+            else:
+                formatted_year.append(' ')
         formatted[year] = formatted_year
     return formatted
 
@@ -157,7 +176,7 @@ def makeCompletionTable(results, totals):
     lines.append(f'|-:|{"|".join(line)}|')
 
     years_totals, days_totals, (stars, total_stars) = totals
-    line = [formatCompletion(years_totals[year]) for year in results]
+    line = [formatCompletion(years_totals[year],diy(year)*2) for year in results]
     lines.append(f'|%|{"|".join(line)}|{formatCompletion(stars,total_stars)}|')
 
     for day in range(25):
@@ -202,7 +221,7 @@ def runDayFile(day, year, iterations=1):
     return times, correct1 and correct2
 
 
-def calculateSpeedDay(day, year=2024, iterations=1):
+def calculateSpeedDay(day, year, iterations=1):
     runtimes, correct = runDayFile(day, year, iterations)
     result = sum(runtimes) // len(runtimes)
     if correct:

@@ -22,7 +22,7 @@ Love them. No coloured formatting though, GH seems to strip it.
 ### Completion
 |Day|2015|2016|2019|2022|2023|2024|2025|Total|
 |-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-|%|50/50|14/50|4/50|22/50|22/50|50/50|22/50|184/550|
+|%|50/50|14/50|4/50|22/50|22/50|50/50|24/24|186/524|
 |1|🌟🌟|🌟🌟|🌟🌟|🌟🌟|🌟🌟|🌟🌟|🌟🌟|14🌟|
 |2|🌟🌟|🌟🌟|🌟🌟|🌟🌟|🌟🌟|🌟🌟|🌟🌟|14🌟|
 |3|🌟🌟|🌟🌟|-|🌟🌟|🌟🌟|🌟🌟|🌟🌟|12🌟|
@@ -34,20 +34,20 @@ Love them. No coloured formatting though, GH seems to strip it.
 |9|🌟🌟|-|-|🌟🌟|🌟🌟|🌟🌟|🌟🌟|10🌟|
 |10|🌟🌟|-|-|🌟🌟|🌟🌟|🌟🌟|🌟🌟|10🌟|
 |11|🌟🌟|-|-|-|🌟🌟|🌟🌟|🌟🌟|8🌟|
-|12|🌟🌟|-|-|🌟🌟|-|🌟🌟|-|6🌟|
-|13|🌟🌟|-|-|-|-|🌟🌟|-|4🌟|
-|14|🌟🌟|-|-|-|-|🌟🌟|-|4🌟|
-|15|🌟🌟|-|-|-|-|🌟🌟|-|4🌟|
-|16|🌟🌟|-|-|-|-|🌟🌟|-|4🌟|
-|17|🌟🌟|-|-|-|-|🌟🌟|-|4🌟|
-|18|🌟🌟|-|-|-|-|🌟🌟|-|4🌟|
-|19|🌟🌟|-|-|-|-|🌟🌟|-|4🌟|
-|20|🌟🌟|-|-|-|-|🌟🌟|-|4🌟|
-|21|🌟🌟|-|-|-|-|🌟🌟|-|4🌟|
-|22|🌟🌟|-|-|-|-|🌟🌟|-|4🌟|
-|23|🌟🌟|-|-|-|-|🌟🌟|-|4🌟|
-|24|🌟🌟|-|-|-|-|🌟🌟|-|4🌟|
-|25|🌟🌟|-|-|-|-|🌟🌟|-|4🌟|
+|12|🌟🌟|-|-|🌟🌟|-|🌟🌟|🌟🌟|8🌟|
+|13|🌟🌟|-|-|-|-|🌟🌟| |4🌟|
+|14|🌟🌟|-|-|-|-|🌟🌟| |4🌟|
+|15|🌟🌟|-|-|-|-|🌟🌟| |4🌟|
+|16|🌟🌟|-|-|-|-|🌟🌟| |4🌟|
+|17|🌟🌟|-|-|-|-|🌟🌟| |4🌟|
+|18|🌟🌟|-|-|-|-|🌟🌟| |4🌟|
+|19|🌟🌟|-|-|-|-|🌟🌟| |4🌟|
+|20|🌟🌟|-|-|-|-|🌟🌟| |4🌟|
+|21|🌟🌟|-|-|-|-|🌟🌟| |4🌟|
+|22|🌟🌟|-|-|-|-|🌟🌟| |4🌟|
+|23|🌟🌟|-|-|-|-|🌟🌟| |4🌟|
+|24|🌟🌟|-|-|-|-|🌟🌟| |4🌟|
+|25|🌟🌟|-|-|-|-|🌟🌟| |4🌟|
 
 
 ### Time
@@ -67,20 +67,20 @@ In python, ran on my laptop. I _want_ to say I took the average of 10 runs, but 
 |9|<span class="perfect">`180.7ms`</span>|-|-|<span class="perfect">`113.1ms`</span>|<span class="perfect">`91.0ms`</span>|<span class="decent">`14.0s`</span>|<span class="perfect">`155.8ms`</span>|<span class="decent">`14.5s`</span>|
 |10|<span class="good">`3.5s`</span>|-|-|<span class="perfect">`70.1ms`</span>|<span class="perfect">`117.2ms`</span>|<span class="perfect">`112.0ms`</span>|<span class="perfect">`587.9ms`</span>|<span class="good">`4.4s`</span>|
 |11|<span class="good">`2.9s`</span>|-|-|-|<span class="perfect">`295.7ms`</span>|<span class="perfect">`146.7ms`</span>|<span class="perfect">`35.7ms`</span>|<span class="good">`3.4s`</span>|
-|12|<span class="perfect">`102.2ms`</span>|-|-|<span class="perfect">`928.2ms`</span>|-|<span class="good">`3.0s`</span>|-|<span class="good">`4.0s`</span>|
-|13|<span class="perfect">`976.3ms`</span>|-|-|-|-|<span class="perfect">`110.9ms`</span>|-|<span class="good">`1.1s`</span>|
-|14|<span class="perfect">`73.9ms`</span>|-|-|-|-|<span class="good">`2.1s`</span>|-|<span class="good">`2.2s`</span>|
-|15|<span class="good">`1.1s`</span>|-|-|-|-|<span class="perfect">`152.0ms`</span>|-|<span class="good">`1.2s`</span>|
-|16|<span class="perfect">`116.4ms`</span>|-|-|-|-|<span class="bad">`144.4s`</span>|-|<span class="bad">`144.5s`</span>|
-|17|<span class="bad">`361.9s`</span>|-|-|-|-|<span class="perfect">`90.8ms`</span>|-|<span class="bad">`362.0s`</span>|
-|18|<span class="good">`4.9s`</span>|-|-|-|-|<span class="good">`7.7s`</span>|-|<span class="decent">`12.6s`</span>|
-|19|<span class="perfect">`90.0ms`</span>|-|-|-|-|<span class="good">`2.8s`</span>|-|<span class="good">`2.9s`</span>|
-|20|<span class="good">`5.8s`</span>|-|-|-|-|<span class="good">`3.3s`</span>|-|<span class="good">`9.2s`</span>|
-|21|<span class="perfect">`76.1ms`</span>|-|-|-|-|<span class="perfect">`88.6ms`</span>|-|<span class="perfect">`164.7ms`</span>|
-|22|<span class="good">`2.4s`</span>|-|-|-|-|<span class="decent">`18.4s`</span>|-|<span class="decent">`20.8s`</span>|
-|23|<span class="perfect">`61.6ms`</span>|-|-|-|-|<span class="decent">`51.3s`</span>|-|<span class="decent">`51.4s`</span>|
-|24|<span class="good">`1.9s`</span>|-|-|-|-|<span class="perfect">`107.3ms`</span>|-|<span class="good">`2.0s`</span>|
-|25|<span class="good">`1.5s`</span>|-|-|-|-|<span class="perfect">`113.2ms`</span>|-|<span class="good">`1.6s`</span>|
+|12|<span class="perfect">`102.2ms`</span>|-|-|<span class="perfect">`928.2ms`</span>|-|<span class="good">`3.0s`</span>|<span class="perfect">`2.6ms`</span>|<span class="good">`4.0s`</span>|
+|13|<span class="perfect">`976.3ms`</span>|-|-|-|-|<span class="perfect">`110.9ms`</span>| |<span class="good">`1.1s`</span>|
+|14|<span class="perfect">`73.9ms`</span>|-|-|-|-|<span class="good">`2.1s`</span>| |<span class="good">`2.2s`</span>|
+|15|<span class="good">`1.1s`</span>|-|-|-|-|<span class="perfect">`152.0ms`</span>| |<span class="good">`1.2s`</span>|
+|16|<span class="perfect">`116.4ms`</span>|-|-|-|-|<span class="bad">`144.4s`</span>| |<span class="bad">`144.5s`</span>|
+|17|<span class="bad">`361.9s`</span>|-|-|-|-|<span class="perfect">`90.8ms`</span>| |<span class="bad">`362.0s`</span>|
+|18|<span class="good">`4.9s`</span>|-|-|-|-|<span class="good">`7.7s`</span>| |<span class="decent">`12.6s`</span>|
+|19|<span class="perfect">`90.0ms`</span>|-|-|-|-|<span class="good">`2.8s`</span>| |<span class="good">`2.9s`</span>|
+|20|<span class="good">`5.8s`</span>|-|-|-|-|<span class="good">`3.3s`</span>| |<span class="good">`9.2s`</span>|
+|21|<span class="perfect">`76.1ms`</span>|-|-|-|-|<span class="perfect">`88.6ms`</span>| |<span class="perfect">`164.7ms`</span>|
+|22|<span class="good">`2.4s`</span>|-|-|-|-|<span class="decent">`18.4s`</span>| |<span class="decent">`20.8s`</span>|
+|23|<span class="perfect">`61.6ms`</span>|-|-|-|-|<span class="decent">`51.3s`</span>| |<span class="decent">`51.4s`</span>|
+|24|<span class="good">`1.9s`</span>|-|-|-|-|<span class="perfect">`107.3ms`</span>| |<span class="good">`2.0s`</span>|
+|25|<span class="good">`1.5s`</span>|-|-|-|-|<span class="perfect">`113.2ms`</span>| |<span class="good">`1.6s`</span>|
 
 
 <style>
