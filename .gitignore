@@ -5,3 +5,4 @@ stats/
 src/data/
 src/GUI/
 src/GUI_Framework/
+.venv
