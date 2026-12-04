@@ -29,12 +29,12 @@ def run():
 def calculate():
     # results = calculateAllSpeeds(1)
     results = {}
-    for year in [2025]:
+    for year in [2026]:
         results[year] = {}
         # for day in [1, 2, 3, 4, 5, 6, 7]:  # range(1, 17):
             # results[year][day] = calculateSpeedDay(day, year)
-        results[year] = calculateSpeedYear(year)
-    storeAsJSON(results, overwrite=False)
+        results[year] = calculateSpeedYear(year, 100)
+    storeAsJSON(results, overwrite=True)
 
 
 def format():
