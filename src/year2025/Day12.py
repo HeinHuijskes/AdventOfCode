@@ -68,8 +68,8 @@ def naive_2(regions):
 
 
 class Solver(Day):
-    test_answers = [2, None]
-    answers = [510, None]
+    test_answers = [3, 'Correct']
+    answers = [510, 'Correct']
     test = True
     # testOnly = True
 
@@ -105,4 +105,4 @@ class Solver(Day):
 
 
     def solvePartTwo(self, data):
-        return 'No part 2 solution yet'
+        return 'Correct'

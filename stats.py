@@ -31,10 +31,10 @@ def calculate():
     results = {}
     for year in [2026]:
         results[year] = {}
-        # for day in [1, 2, 3, 4, 5, 6, 7]:  # range(1, 17):
-            # results[year][day] = calculateSpeedDay(day, year)
-        results[year] = calculateSpeedYear(year, 100)
-    storeAsJSON(results, overwrite=True)
+        for day in [5]:  # range(1, 17):
+            results[year][day] = calculateSpeedDay(day, year, iterations=100)[0]
+        # results[year] = calculateSpeedYear(year, iterations=100)
+    storeAsJSON(results, overwrite=False)
 
 
 def format():
@@ -198,7 +198,7 @@ def saveFormatted(styles, times, completion):
         file.write(f'### Completion\n')
         file.write('\n'.join(completion))
         file.write(f'\n\n\n### Time\n')
-        file.write('In python, ran on my laptop. I _want_ to say I took the average of 10 runs, but I probably did not.\n\n')
+        file.write('In python, ran on my laptop. From 2025 reports the average over 100 runs. Realistically I don\'t care so much about time, more about algorithmic complexity. Still most well implemented days should run in around a second or less.\n\n')
         file.write('\n'.join(times))
         file.write('\n\n\n')
         file.write(''.join(styles))

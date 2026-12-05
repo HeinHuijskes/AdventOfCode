@@ -1,1 +1,4 @@
 requests
+numpy
+z3-solver
+sortedcontainers
