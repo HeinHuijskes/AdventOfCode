@@ -1,6 +1,4 @@
 from src.PythonFramework.Day import Day
-import src.PythonFramework.Algorithms as algs
-from itertools import permutations
 from sortedcontainers import SortedList
 
 
@@ -49,7 +47,7 @@ class Solver(Day):
                 if maxDepth < 0 or depth < maxDepth:
                     queue.append((new, depth+1))
 
-        return sum([x for x in known])
+        return sum(known)
 
     def solvePartOne(self, data):
         return self.press_buttons(data, maxDepth=3)
