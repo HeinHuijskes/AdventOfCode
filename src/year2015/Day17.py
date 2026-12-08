@@ -2,74 +2,54 @@ from src.PythonFramework.Day import Day
 
 
 class Solver(Day):
-    goal = 150
+    answers = [4372, 4]
+    test_answers = [4, 3]
+
     def parse(self, data):
         containers = list(sorted([int(line) for line in data]))
         return containers
 
-    def solvePartOne(self, data):
-        # This implementation is very slow
-        result = [[]]
-        queue = [(data[i], [i]) for i in range(len(data))]
-        round = 0
-        round_amount = 0
-        new_queue = []
+    def fillContainers(self, find_small=False):
+        options = 0
+
+        queue = [[i] for i in self.container_indices]
         while len(queue) > 0:
-            total, containers = queue.pop(0)
-            if len(containers) > round:
-                round = len(containers)
-                print(f'Round: {round}')
-                print(f'Checked: {round_amount}')
-                round_amount = 0
-                result.append([])
-            else:
-                round_amount += 1
-            if total == self.goal:
-                result[round].append(containers)
-            else:
-                for i in range(len(data)):
-                    amount = total + data[i]
-                    if amount > self.goal or i in containers:
-                        continue
-                    new_containers = list(sorted(containers + [i]))
-                    new_tuple = (amount, new_containers)
-                    if new_containers not in result[round] and new_tuple not in new_queue:
-                        new_queue.append(new_tuple)
-            if len(queue) == 0 and len(new_queue) > 0:
-                queue = new_queue
-                new_queue = []
-        return sum([len(r) for r in result])
+            array = queue.pop(0)
+
+            total = sum([self.containers[i] for i in array])
+            if total > self.goal:
+                # Overshot the goal, prune
+                continue
+
+            elif total == self.goal:
+                # Hit the target!
+                if len(array) < self.smallest:
+                    self.smallest = len(array)
+                options += 1
+                continue
+
+            if find_small and len(array) == self.smallest:
+                # Prune any branch that would get too large (part 2)
+                continue
+
+            # Take only from after the last element to preserve ordering
+            containers_left = self.container_indices[array[-1]+1:]
+            if sum([self.containers[i] for i in containers_left]) + total < self.goal:
+                # Can't ever reach the goal, prune
+                continue
+
+            for new_container in containers_left:
+                queue.append(array+[new_container])
+
+        return options
+
+    def solvePartOne(self, data):
+        self.goal = 150
+        # Start with large containers first
+        self.containers = list(sorted(data, reverse=True))
+        self.container_indices = [i for i in range(len(self.containers))]
+        self.smallest = self.goal
+        return self.fillContainers()
 
     def solvePartTwo(self, data):
-        result = [[]]
-        queue = [(data[i], [i]) for i in range(len(data))]
-        round = 0
-        round_amount = 0
-        new_queue = []
-        found_solution = False
-        while len(queue) > 0:
-            total, containers = queue.pop(0)
-            if len(containers) > round:
-                if found_solution:
-                    break
-                round = len(containers)
-                round_amount = 0
-                result.append([])
-            else:
-                round_amount += 1
-            if total == self.goal:
-                found_solution = True
-                result[round].append(containers)
-            else:
-                for i in range(len(data)):
-                    amount = total + data[i]
-                    if amount > self.goal or i in containers:
-                        continue
-                    new_containers = list(sorted(containers + [i]))
-                    new_tuple = (amount, new_containers)
-                    if new_containers not in result[round] and new_tuple not in new_queue:
-                        new_queue.append(new_tuple)
-            if len(queue) == 0 and len(new_queue) > 0:
-                queue = new_queue
-                new_queue = []
-        return len(result[round])
+        return self.fillContainers(find_small=True)
