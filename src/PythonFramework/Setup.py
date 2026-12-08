@@ -81,17 +81,21 @@ def runDay(day=None, year=None):
     spec.loader.exec_module(module)
     solver: Day = module.Solver(day=day, year=year)
     solver.getResults()
+    return solver.total_time
 
 
 def runYear(year=None):
     d, m, y = getDate()
     if year == None:
         year = y
+    total_time_net = 0
     start_time = time.perf_counter_ns()
     for day in range(1,26):
         try:
-            runDay(day, year)
+            total_time_net += runDay(day, year)
         except FileNotFoundError:
             break
-    total_time = time.perf_counter_ns() - start_time
-    print(f'\nYear complete! [Total: {round(total_time/(10**9), 4)} sec]')
+    total_time_rough = time.perf_counter_ns() - start_time
+    print(f'\nYear complete!')
+    print(f'[Rough Total: {round(total_time_rough/(10**9), 4)} sec]')
+    print(f'[Net Total:   {round(total_time_net/(10**9), 4)} sec]')

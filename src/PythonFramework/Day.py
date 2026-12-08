@@ -56,7 +56,7 @@ class Day:
         if self.normal:
             print(self.getResult(test=False, part=1)[2])
             print(self.getResult(test=False, part=2)[2])
-        print(f'Total time: {round(self.total_time/(10**9), 4)} sec')
+        print(f'Total    - [{round(self.total_time/(10**9), 4)} sec]')
 
     def parse(self, data):
         return data
