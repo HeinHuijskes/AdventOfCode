@@ -10,8 +10,7 @@ class Solver(Day):
         return data[0][6:], int(data[1][16:]), int(data[2][17:])
 
     def posToN(self, pos):
-        y = sqrt(2*pos + 1/4)-1/2 + 1
-        N = int(y)
+        N = int(sqrt(2*pos + 1/4)-1/2) + 1
         offset = int(1/2*(N**2+N)) - pos - 1
         return N + offset - 1
 
@@ -20,7 +19,8 @@ class Solver(Day):
         result = ''
         for letter in password:
             while letter >= len(seed):
-                letter = self.posToN(letter - len(seed))
+                letter -= len(seed)
+                letter = self.posToN(letter)
             result += seed[letter]
         return result
 
