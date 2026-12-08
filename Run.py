@@ -7,8 +7,9 @@ def run():
     # Setup.setupExactDay(year, day)
     # Setup.runDay(day, year)
 
-    Setup.setupNewDay()
-    Setup.runDay()
+    # Setup.setupNewDay()
+    # Setup.runDay()
+    Setup.runYear()
 
 
 if __name__ == "__main__":

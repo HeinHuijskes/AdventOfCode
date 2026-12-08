@@ -5,7 +5,6 @@ from sortedcontainers import SortedList
 class Solver(Day):
     test_answers = [4268, 35332647]
     answers = [21505, 39105514]
-    test = True
 
     def parse(self, data: list[str]):
         return data[0].split(' ')

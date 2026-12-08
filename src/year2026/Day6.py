@@ -5,8 +5,6 @@ from math import sqrt
 class Solver(Day):
     test_answers = [6, "12,22"]
     answers = [1079, "31,40"]
-    test = True
-    # testOnly = True
 
     def parse(self, data: list[str]):
         result = []

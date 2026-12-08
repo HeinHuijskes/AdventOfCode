@@ -3,6 +3,7 @@ import requests
 import os, sys
 import importlib, importlib.util
 import src.PythonFramework.Day as Day
+import time
 
 absp = getAbsolutePath(__file__)
 
@@ -70,6 +71,9 @@ def runDay(day=None, year=None):
     if day == None:
         day = d
     day_path = f'./src/year{year}/Day{day}.py'
+    if not os.path.exists(day_path):
+        raise FileNotFoundError
+    print(f'Running day {day}:')
     module_name = f'year{year}day{day}'
     spec = importlib.util.spec_from_file_location(module_name, day_path)
     module = importlib.util.module_from_spec(spec)
@@ -77,3 +81,17 @@ def runDay(day=None, year=None):
     spec.loader.exec_module(module)
     solver: Day = module.Solver(day=day, year=year)
     solver.getResults()
+
+
+def runYear(year=None):
+    d, m, y = getDate()
+    if year == None:
+        year = y
+    start_time = time.perf_counter_ns()
+    for day in range(1,26):
+        try:
+            runDay(day, year)
+        except FileNotFoundError:
+            break
+    total_time = time.perf_counter_ns() - start_time
+    print(f'\nYear complete! [Total: {round(total_time/(10**9), 4)} sec]')

@@ -4,8 +4,6 @@ from src.PythonFramework.Day import Day
 class Solver(Day):
     test_answers = [2, 6]
     answers = [384, 1785]
-    # test = True
-    # testOnly = True
 
     def parse(self, data: list[str]):
         return [[x == '#' for x in line] for line in data]
