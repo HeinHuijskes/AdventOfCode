@@ -1,10 +1,12 @@
 from src.PythonFramework.Day import Day
+from src.PythonFramework.Misc import TUI
+from time import sleep
+from random import shuffle
 
 
 class Solver(Day):
     test_answers = [1853455, 2663193]
     answers = [7988213261, 8711660565]
-    testOnly = True
 
     def parse(self, data: list[str]):
         return [[x for x in line] for line in data]
@@ -50,6 +52,13 @@ class Solver(Day):
         if u.bd: cell.bu = 1
         if d.bu: cell.bd = 1
 
+        if cell.br and cell.bl: cell.fu, cell.fd = 1, 1
+        elif cell.bd and cell.bu: cell.fl, cell.fr = 1, 1
+        elif cell.br and cell.bu: cell.fl, cell.fd = 1, 1
+        elif cell.br and cell.bd: cell.fl, cell.fu = 1, 1
+        elif cell.bl and cell.bu: cell.fr, cell.fd = 1, 1
+        elif cell.bl and cell.bd: cell.fr, cell.fu = 1, 1
+
         if disjoint:
             self.updateSets(x,y,cell)
             if not len(self.disj_sets[(1,1)]) == self.sizex*self.sizey-self.obs:
@@ -57,13 +66,6 @@ class Solver(Day):
                 if self.shareSet(x,y,x+1,y) and not cell.fr: cell.br = 1
                 if self.shareSet(x,y,x,y-1) and not cell.fu: cell.bu = 1
                 if self.shareSet(x,y,x,y+1) and not cell.fd: cell.bd = 1
-
-        if cell.br and cell.bl: cell.fu, cell.fd = 1, 1
-        elif cell.bd and cell.bu: cell.fl, cell.fr = 1, 1
-        elif cell.br and cell.bu: cell.fl, cell.fd = 1, 1
-        elif cell.br and cell.bd: cell.fl, cell.fu = 1, 1
-        elif cell.bl and cell.bu: cell.fr, cell.fd = 1, 1
-        elif cell.bl and cell.bd: cell.fr, cell.fu = 1, 1
 
         if cell.fr and cell.fl: cell.bu, cell.bd = 1, 1
         elif cell.fd and cell.fu: cell.bl, cell.br = 1, 1
@@ -134,17 +136,21 @@ class Solver(Day):
         change = True
         counter = 0
         while change:
+            # self.printGrid(disjoint=disjoint)
             counter += 1
             change = False
             for x in range(self.sizex):
                 for y in range(self.sizey):
                     if self.updateCell(x+1,y+1,disjoint=disjoint):
                         change = True
-        print(counter)
         return self.timeToPrintCells()
 
 
     def solvePartOne(self, data):
+        # Pretty grid colours
+        self.colours = [TUI.BLUE, TUI.CYAN, TUI.GREEN, TUI.WARN, TUI.FAIL, TUI.PURPLE, TUI.WHITE]
+        shuffle(self.colours)
+
         self.sizex, self.sizey = len(data[0]), len(data)
         self.obs = sum([sum([cell == '#' for cell in line]) for line in data])
         self.createGrid(data)
@@ -156,3 +162,28 @@ class Solver(Day):
             for y in range(self.sizey):
                 self.updateSets(x+1,y+1,self.grid[y+1][x+1])
         return self.updateGrid(disjoint=True)
+
+    def printGrid(self, disjoint=False):
+        colourMap = {(x+1,y+1): self.colours[(x+y)%len(self.colours)] for y in range(self.sizey) for x in range(self.sizex)}
+
+        sleep(0.5)
+        shapeMap = {
+            (0,0,1,1): '║', (0,0,0,1): '^', (0,0,1,0): 'v', (0,1,0,0): '<', (1,0,0,0): '>',
+            (1,1,0,0): '═', (0,1,1,0): '╚', (0,1,0,1): '╔', (1,0,1,0): '╝', (1,0,0,1): '╗',
+        }
+
+        for y in range(max(0,self.sizey-40),self.sizey):
+            line = ''
+            for x in range(self.sizex):
+                cell = self.grid[y+1][x+1]
+                if sum(cell.block()) == 4:
+                    shape = '#'
+                elif sum(cell.free()) == 0:
+                    shape = ' '
+                else:
+                    shape = shapeMap[cell.free()]
+                    if disjoint:
+                        colour = colourMap[self.disj_sets[(x+1,y+1)][0]]
+                        shape = colour + shape + TUI.ENDC
+                line += shape
+            print(line)
